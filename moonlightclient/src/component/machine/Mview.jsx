@@ -125,7 +125,6 @@ export default function Mview({ slug, initialProduct }) {
     queryFn: () => getspcItem(slug),
     enabled: !!slug,
     initialData: initialProduct ? [initialProduct] : undefined,
-    staleTime: 5 * 60 * 1000,
   });
   const product = data?.[0];
 

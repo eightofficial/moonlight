@@ -1,8 +1,5 @@
 import Mview from "@/component/machine/Mview";
 import { getProductPrice } from "@/lib/productPricing";
-import { cache } from "react";
-import connectDB from "@/db/mongodb/db";
-import Product from "@/db/mongodb/product/productModule_fixed";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.moonlightmachinery.com";
 
@@ -12,15 +9,28 @@ function getProductImageUrls(images = []) {
     .map((image) => new URL(image.trim(), SITE_URL).toString());
 }
 
-const getProduct = cache(async (slug) => {
+// Centralized helper using absolute URL for server-side fetching
+async function getProduct(slug) {
   if (!slug) {
     return null;
   }
+  // fsdfsdfsd
 
-  await connectDB();
-  const product = await Product.findOne({ slug }).lean();
-  return product ? { ...product, _id: product._id.toString() } : null;
-});
+  try {
+    const res = await fetch(`${SITE_URL}/api/home/product?slug=${slug}`, {
+      method: "POST",
+      cache: "no-store", // Ensures fresh product data on request
+    });
+
+    if (!res.ok) return null;
+
+    const data = await res.json();
+    return data?.item?.[0] || data?.[0] || null;
+  } catch (error) {
+    console.error("Server-side getProduct error:", error);
+    return null;
+  }
+}
 
 // Dynamic SEO Metadata Generator
 export async function generateMetadata({ params }) {
