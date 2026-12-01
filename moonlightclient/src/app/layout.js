@@ -151,6 +151,65 @@ export const viewport = {
 //     // "https://www.instagram.com/yourpage",
 //   ],
 // };
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Moonlight Machinery",
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon-32x32.png`,
+  description:
+    "Manufacturer of Paper Plate Making Machine, Dona Making Machine & Fully Automatic Paper Plate Making Machine offered by Moonlight Machinery from Gourgaon, Delhi, India",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "IN",
+    streetAddress: "Plot -13,Ram Vihar,Dhanwapur Road,Sector-104",
+    addressLocality: "Gurgaon",
+    addressRegion: "Haryana",
+    postalCode: "122001",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    areaServed: "IN",
+    availableLanguage: ["en", "hi"],
+    telephone: "+91-8178445596",
+  },
+  sameAs: [
+    "https://www.facebook.com/people/Moonlight-machinery/100068148668790/",
+    "https://www.instagram.com/moonlightmachinery",
+    "https://www.youtube.com/@moonlightmachinery6670?si=1W37CtkGFkI7vX7A",
+  ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Moonlight Machinery",
+  alternateName: "Moonlight Machinery Gurgaon",
+  url: SITE_URL,
+};
+
+// ---- THE LINKS (sitelink candidates) --------------------------------
+// Replace each `path` with your REAL page URL. Keep the names short and clear.
+const siteLinks = [
+  { name: "Fully Automatic Single Die Paper Plate Making Machine", path: "/home/machines/full-automatic-single-die-paper-plate-making-machine" },
+  { name: "Fully Automatic Double Die Paper Plate Making Machine", path: "/home/machines/full-automatic-double-die-paper-plate-making-machine" },
+  { name: "All In One Paper Plate Making Machine", path: "/home/machines/all-in-one-paper-plate-making-machine" },
+  { name: "Products", path: "/home/machines" },
+  { name: "About Us", path: "/home/about" },
+  { name: "Contact Us", path: "/home/contact" },
+];
+
+const navigationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: siteLinks.map((link, i) => ({
+    "@type": "SiteNavigationElement",
+    position: i + 1,
+    name: link.name,
+    url: `${SITE_URL}${link.path}`,
+  })),
+};
 
 export default function RootLayout({ children }) {
   return (
