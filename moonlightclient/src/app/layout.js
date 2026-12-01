@@ -243,6 +243,14 @@ export default function RootLayout({ children }) {
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
+                    {/* Structured data */}
+        {[organizationJsonLd, websiteJsonLd, navigationJsonLd].map((data, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+          />
+        ))}
         <Floating/>
         <Queryprovider>{children}</Queryprovider>
       </body>
