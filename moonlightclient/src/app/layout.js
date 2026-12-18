@@ -9,6 +9,7 @@ import '@fontsource/dm-serif-text';
 import Queryprovider from "@/services/provider/Queryprovider";
 import Script from 'next/script';
 import Floating from "@/component/home/floating/Floating";
+import GlobalQueryPopup from "@/component/home/global-query/GlobalQueryPopup";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -185,6 +186,7 @@ export default function RootLayout({ children }) {
           />
         </noscript>
         <Floating/>
+        <GlobalQueryPopup />
         <Queryprovider>{children}</Queryprovider>
       </body>
     </html>

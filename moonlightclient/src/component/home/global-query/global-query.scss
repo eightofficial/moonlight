@@ -1,0 +1,131 @@
+.gq-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(8, 8, 7, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.gq-popup {
+  width: min(100%, 480px);
+  padding: 32px;
+  border: 1px solid #d9d3c7;
+  background: #faf9f5;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  color: #191814;
+}
+
+.gq-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #9a6700;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.gq-popup h2 {
+  margin: 0;
+  font-size: clamp(25px, 5vw, 36px);
+  line-height: 1.08;
+}
+
+.gq-intro {
+  margin: 14px 0 24px;
+  color: #5d5b54;
+  line-height: 1.6;
+}
+
+.gq-form {
+  display: grid;
+  gap: 9px;
+}
+
+.gq-form label {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gq-form input,
+.gq-form textarea {
+  width: 100%;
+  border: 1px solid #bbb5aa;
+  border-radius: 0;
+  padding: 12px 14px;
+  background: #fff;
+  color: #191814;
+  font: inherit;
+}
+
+.gq-form input:focus,
+.gq-form textarea:focus {
+  outline: 2px solid #f2b705;
+  outline-offset: 1px;
+}
+
+.gq-form textarea {
+  resize: vertical;
+}
+
+.gq-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.gq-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.gq-consent input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.gq-consent a {
+  color: #735100;
+  font-weight: 700;
+}
+
+.gq-form button {
+  margin-top: 14px;
+  border: 0;
+  padding: 14px 18px;
+  background: #191814;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gq-form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.gq-error {
+  padding: 10px 12px;
+  background: #fde8e7;
+  color: #8d211d;
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .gq-popup {
+    padding: 24px 20px;
+  }
+}
