@@ -123,6 +123,10 @@ const handelHome = () => {
   window.location.href = "/";
 };
 
+function getCategoryHref(categorySlug) {
+  return `/home/machines?query=catagory&Pcatagory=${encodeURIComponent(categorySlug)}`;
+}
+
 export default function Header() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
@@ -248,9 +252,14 @@ export default function Header() {
                     {/* Primary Categories Column */}
                     <div className="w-[350px] bg-neutral-50 border-r border-neutral-200 py-3 flex flex-col">
                       {PRODUCT_CATEGORIES.map((category, idx) => (
-                        <div
+                        <Link
                           key={category.slug}
+                          href={getCategoryHref(category.slug)}
                           onMouseEnter={() => setActiveCategoryIndex(idx)}
+                          onClick={() => {
+                            setIsDropdownOpen(false);
+                            setActiveCategoryIndex(0);
+                          }}
                           className={`px-5 py-3.5 text-sm flex items-center justify-between cursor-pointer transition-colors  ${
                             activeCategoryIndex === idx
                               ? "bg-white text-[var(--accent)] font-bold border-l-4 border-[var(--accent)]"
@@ -259,7 +268,7 @@ export default function Header() {
                         >
                           <span>{category.label}</span>
                           <span className="text-xs text-neutral-400">›</span>
-                        </div>
+                        </Link>
                       ))}
                     </div>
 
@@ -390,20 +399,31 @@ export default function Header() {
                           key={category.slug}
                           className="flex flex-col gap-1"
                         >
-                          <button
-                            type="button"
-                            className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider py-2 flex items-center justify-between text-left w-full cursor-pointer"
-                            onClick={() =>
-                              setMobileActivePrimary(
-                                mobileActivePrimary === idx ? null : idx,
-                              )
-                            }
-                          >
-                            <span>{category.label}</span>
-                            <span className="text-[10px]">
+                          <div className="flex items-center justify-between gap-2">
+                            <Link
+                              href={getCategoryHref(category.slug)}
+                              className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider py-2 flex-1"
+                              onClick={() => {
+                                setIsMobileCategoriesOpen(false);
+                                setIsMobileMenuOpen(false);
+                              }}
+                            >
+                              {category.label}
+                            </Link>
+                            <button
+                              type="button"
+                              className="text-[10px] p-2 cursor-pointer"
+                              aria-label={`Show ${category.label} subcategories`}
+                              aria-expanded={mobileActivePrimary === idx}
+                              onClick={() =>
+                                setMobileActivePrimary(
+                                  mobileActivePrimary === idx ? null : idx,
+                                )
+                              }
+                            >
                               {mobileActivePrimary === idx ? "▲" : "▼"}
-                            </span>
-                          </button>
+                            </button>
+                          </div>
 
                           {mobileActivePrimary === idx && (
                             <div className="flex flex-col pl-3 gap-2.5 py-1.5 border-l border-neutral-300">

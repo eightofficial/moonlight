@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import "./style/mview.scss";
 import { usePathname, useRouter } from "next/navigation";
+import { startNavigation } from "@/component/home/navigation-loader/NavigationLoader";
 import { useQuery } from "@tanstack/react-query";
 import { getRelatedItem, getspcItem } from "@/services/home/GetProduct";
 import Link from "next/link";
@@ -177,7 +178,9 @@ export default function Mview({ slug, initialProduct }) {
       return;
     }
 
-    router.push(`/home/checkout?product=${encodeURIComponent(product.slug)}`);
+    const href = `/home/checkout?product=${encodeURIComponent(product.slug)}`;
+    startNavigation(href);
+    router.push(href);
   }
 
   function handleWhatsApp() {
