@@ -10,6 +10,7 @@ import Queryprovider from "@/services/provider/Queryprovider";
 import Script from 'next/script';
 import Floating from "@/component/home/floating/Floating";
 import GlobalQueryPopup from "@/component/home/global-query/GlobalQueryPopup";
+import NavigationLoader from "@/component/home/navigation-loader/NavigationLoader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -187,6 +188,7 @@ export default function RootLayout({ children }) {
         </noscript>
         <Floating/>
         <GlobalQueryPopup />
+        <NavigationLoader />
         <Queryprovider>{children}</Queryprovider>
       </body>
     </html>
