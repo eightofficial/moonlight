@@ -71,7 +71,7 @@ function saveConsent(prefs) {
   return record;
 }
 
-export default function CookieConsent({ onConsentChange, privacyHref = "/privacy" }) {
+export default function CookieConsent({ onConsentChange, privacyHref = "/home/privacy" }) {
   const [visible, setVisible] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [prefs, setPrefs] = useState(defaultPrefs);
