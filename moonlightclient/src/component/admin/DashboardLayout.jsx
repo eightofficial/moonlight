@@ -10,6 +10,7 @@ import axios from "axios";
 import VideoManager from "./VideoManager";
 import ReviewManager from "./ReviewManager";
 import BlogSection from "./blogComponent/Blogsection";
+import QueryManager from "./QueryManager";
 
 /**
  * STOCKROOM ADMIN — dashboard
@@ -192,6 +193,12 @@ export default function AdminDashboard() {
             Notification
           </button>
           <button
+            className={`ad-nav-item ${view === "queries" ? "active" : ""}`}
+            onClick={() => setView("queries")}
+          >
+            Website Queries
+          </button>
+          <button
             className={`ad-nav-item ${view === "device" ? "active" : ""}`}
             onClick={() => setView("device")}
           >
@@ -279,6 +286,7 @@ export default function AdminDashboard() {
           )}
           {view === "products" && <ProductAdmin compact />}
           {view === "notification" && <Notification />}
+          {view === "queries" && <QueryManager />}
           {view === "device" && <DeviceInfo />}
           {view === "video" && <VideoManager />}
           {view === "review" && <ReviewManager />}
