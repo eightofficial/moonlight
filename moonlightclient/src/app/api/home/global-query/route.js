@@ -1,8 +1,19 @@
 import { NextResponse } from "next/server";
+import webpush from "web-push";
 
 import connectDB from "@/db/mongodb/db";
 import GlobalQuery from "@/db/mongodb/globalQuery";
+import { addNotification, markDelivered } from "@/services/admin/notification/webpush";
+import { getSubscription } from "@/services/admin/notification/subscription";
 import { sendGlobalQueryEmail } from "@/services/admin/noadmailer/noadmailer";
+
+webpush.setVapidDetails(
+  process.env.VAPID_SUBJECT || "mailto:ifyouthinkiamher@gmail.com",
+  process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ||
+    "BALi_sJ5bAV8rAXH1OAg8LN68D5t4FWs9jO2r8StLpGJGKcMGC4-7QI2PONkWgOuxs-wWfzTG60nTgbriRWTEd4",
+  process.env.VAPID_PRIVATE_KEY ||
+    "uZgNvCdUJmjcR6Xsxd1Jbd3O5EggTJUB0t_SxecP0uQ",
+);
 
 function cleanPhone(phone) {
   return String(phone || "").trim();
@@ -14,9 +25,35 @@ function isValidPhone(phone) {
 }
 
 const CONSENT_TEXT =
-  "I consent to Moonlight Machinery processing my name, phone number and query to respond to this request.";
+  "I consent to Moonlight Machinery processing my phone number only to respond to this request.";
+const DEFAULT_MESSAGE = "They are interested to connect.";
 
 const rateLimit = new Map();
+
+async function notifyAdmin(query) {
+  const notification = await addNotification({
+    title: "New website query",
+    body: `Phone: ${query.phone}\nPage: ${query.pageUrl || "Not available"}`,
+    url: "/admin",
+  });
+
+  const subscription = await getSubscription();
+  if (!subscription) return;
+
+  try {
+    await webpush.sendNotification(
+      subscription,
+      JSON.stringify({
+        title: notification.title,
+        body: notification.body,
+        url: notification.url,
+      }),
+    );
+    await markDelivered(notification.id);
+  } catch (error) {
+    console.error("Global query push notification error:", error);
+  }
+}
 
 function isRateLimited(ip) {
   const now = Date.now();
@@ -45,8 +82,6 @@ export async function POST(request) {
     const body = await request.json();
     const submissionId = String(body.submissionId || "").trim();
     const phone = cleanPhone(body.phone);
-    const name = String(body.name || "").trim();
-    const message = String(body.message || "").trim();
     const pageUrl = String(body.pageUrl || "").trim();
     const origin = request.headers.get("origin");
     const host = request.headers.get("host");
@@ -62,8 +97,6 @@ export async function POST(request) {
       phone.length > 32 ||
       body.consent !== true ||
       body.website ||
-      name.length > 100 ||
-      message.length > 1000 ||
       pageUrl.length > 2000
     ) {
       return NextResponse.json(
@@ -105,14 +138,14 @@ export async function POST(request) {
     await connectDB();
 
     let query = await GlobalQuery.findOne({ submissionId });
+    let createdQuery = false;
 
     if (!query) {
       try {
         query = await GlobalQuery.create({
           submissionId,
-          name,
           phone,
-          message,
+          message: DEFAULT_MESSAGE,
           pageUrl,
           consent: true,
           consentText: CONSENT_TEXT,
@@ -120,6 +153,7 @@ export async function POST(request) {
           source: "global-query-popup",
           expiresAt: new Date(Date.now() + 180 * 24 * 60 * 60 * 1000),
         });
+        createdQuery = true;
       } catch (error) {
         if (error?.code !== 11000) {
           throw error;
@@ -130,6 +164,14 @@ export async function POST(request) {
 
     if (!query) {
       throw new Error("Unable to save the query.");
+    }
+
+    if (createdQuery) {
+      try {
+        await notifyAdmin(query);
+      } catch (error) {
+        console.error("Global query admin notification error:", error);
+      }
     }
 
     if (!query.emailSent) {

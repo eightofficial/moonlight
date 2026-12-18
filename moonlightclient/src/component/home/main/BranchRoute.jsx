@@ -23,15 +23,6 @@ const BRANCHES = [
     directionsQuery: "Plot 13 Ram Vihar Dhanwapur Road Sector 104 Gurgaon",
   },
   {
-    city: "Delhi",
-    state: "Delhi NCR",
-    address:
-      "Street No. 1, Pocket J-D, Hari Enclave, Hari Nagar, New Delhi, Delhi, 110064",
-    phone: "+91 9354327757",
-    mapQuery: "Moonlight Machinery New Delhi Hari Nagar",
-    directionsQuery: "Street No. 1 Pocket JD Hari Enclave Hari Nagar New Delhi",
-  },
-  {
     city: "Siliguri",
     state: "West Bengal",
     address: "Eastern Bypass, PCRA Colony, Siliguri, West Bengal 734001",

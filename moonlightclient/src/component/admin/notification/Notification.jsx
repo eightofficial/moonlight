@@ -136,6 +136,8 @@ export default function Notification() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["notifications"],
     queryFn: getNotification,
+    refetchInterval: 10000,
+    refetchIntervalInBackground: true,
   });
   if (isLoading) {
     return <div>Loading notifications...</div>;
