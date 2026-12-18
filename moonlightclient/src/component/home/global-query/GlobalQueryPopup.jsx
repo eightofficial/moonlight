@@ -17,9 +17,7 @@ function createSubmissionId() {
 export default function GlobalQueryPopup() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
-    name: "",
     phone: "",
-    message: "",
     consent: false,
     website: "",
   });
@@ -70,9 +68,7 @@ export default function GlobalQueryPopup() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           submissionId,
-          name: form.name,
           phone: form.phone,
-          message: form.message,
           pageUrl: window.location.href,
           consent: form.consent,
           website: form.website,
@@ -110,17 +106,6 @@ export default function GlobalQueryPopup() {
         </p>
 
         <form onSubmit={handleSubmit} className="gq-form">
-          <label htmlFor="gq-name">Your name</label>
-          <input
-            id="gq-name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            value={form.name}
-            onChange={updateField}
-            placeholder="Your name"
-          />
-
           <label htmlFor="gq-phone">Phone number *</label>
           <input
             id="gq-phone"
@@ -133,16 +118,6 @@ export default function GlobalQueryPopup() {
             placeholder="+91 98765 43210"
             required
             autoFocus
-          />
-
-          <label htmlFor="gq-message">What are you looking for?</label>
-          <textarea
-            id="gq-message"
-            name="message"
-            rows={3}
-            value={form.message}
-            onChange={updateField}
-            placeholder="Tell us about your requirement"
           />
 
           <div className="gq-honeypot" aria-hidden="true">
@@ -171,8 +146,8 @@ export default function GlobalQueryPopup() {
               required
             />
             <span>
-              I consent to Moonlight Machinery using my phone number and query
-              only to respond to this request.{" "}
+              I consent to Moonlight Machinery using my phone number only to
+              respond to this request.{" "}
               <a href="/home/privacy" target="_blank" rel="noreferrer">
                 Privacy policy
               </a>

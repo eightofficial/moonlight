@@ -204,7 +204,7 @@ export default function Header() {
               Moonlight Machinery
             </span>
             <span className="hd-brand-tagline  md:block text-[12px] md:text-[14px]">
-              Quality Never Compromised
+              The Quality Never Compromised
             </span>
           </span>
         </div>

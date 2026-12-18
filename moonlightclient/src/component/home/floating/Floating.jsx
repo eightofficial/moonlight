@@ -115,7 +115,7 @@ export default function Floating() {
 
       {/* ---------- MOBILE: FAB + drawer ---------- */}
       {isMobile && (
-        <div className="fixed bottom-5 right-5 z-50 flex flex-col items-center gap-3">
+        <div className="fixed bottom-[100px] right-5 z-50 flex flex-col items-center gap-3">
           <AnimatePresence>
             {open && (
               <motion.div

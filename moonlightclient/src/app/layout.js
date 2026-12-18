@@ -11,6 +11,7 @@ import Script from 'next/script';
 import Floating from "@/component/home/floating/Floating";
 import GlobalQueryPopup from "@/component/home/global-query/GlobalQueryPopup";
 import NavigationLoader from "@/component/home/navigation-loader/NavigationLoader";
+import Chatbot from "@/component/home/chatbot/Chatbot";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -188,6 +189,7 @@ export default function RootLayout({ children }) {
         </noscript>
         <Floating/>
         <GlobalQueryPopup />
+        <Chatbot />
         <NavigationLoader />
         <Queryprovider>{children}</Queryprovider>
       </body>
