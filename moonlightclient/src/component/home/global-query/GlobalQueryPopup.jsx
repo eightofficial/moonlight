@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./global-query.scss";
 
 const COMPLETED_KEY = "moonlight-global-query-completed";
+const VISITED_KEY = "moonlight-global-query-visited";
 const DELAY_MS = 30000;
 
 function createSubmissionId() {
@@ -24,13 +25,26 @@ export default function GlobalQueryPopup() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [submissionId] = useState(createSubmissionId);
+  const initializedRef = useRef(false);
+  const openImmediatelyRef = useRef(false);
 
   useEffect(() => {
     if (window.localStorage.getItem(COMPLETED_KEY) === "true") {
       return;
     }
 
-    const timer = window.setTimeout(() => setOpen(true), DELAY_MS);
+    if (!initializedRef.current) {
+      initializedRef.current = true;
+
+      if (window.localStorage.getItem(VISITED_KEY) === "true") {
+        openImmediatelyRef.current = true;
+      } else {
+        window.localStorage.setItem(VISITED_KEY, "true");
+      }
+    }
+
+    const delay = openImmediatelyRef.current ? 0 : DELAY_MS;
+    const timer = window.setTimeout(() => setOpen(true), delay);
     return () => window.clearTimeout(timer);
   }, []);
 
