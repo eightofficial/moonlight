@@ -229,7 +229,7 @@ export default function UnderMaintenance() {
           <button className="mt-btn whatsapp" onClick={openWhatsApp}>💬 WhatsApp</button>
         </div>
 
-        <p className="mt-meta mt-mono">Moonlight Machinery · back online shortly</p>
+        <p className="mt-meta mt-mono">Moonlight Machinery · back online shortl</p>
       </div>
     </div>
   );
